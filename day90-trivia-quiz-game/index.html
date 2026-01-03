@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Quiz Game - Day 90</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Start Screen -->
+        <div class="screen active" id="start-screen">
+            <div class="start-container">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>Trivia Quiz</h1>
+                </div>
+                <p class="subtitle">Test your knowledge with challenging questions!</p>
+                
+                <div class="category-selection">
+                    <h2>Select Category</h2>
+                    <div class="categories-grid" id="categories-grid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="difficulty-selection">
+                    <h2>Select Difficulty</h2>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="start-quiz-btn">
+                    <i class="fas fa-play"></i>
+                    Start Quiz
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="screen" id="quiz-screen">
+            <div class="quiz-container">
+                <!-- Progress Bar -->
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="current-question">1</span> / <span id="total-questions">10</span>
+                    </div>
+                </div>
+
+                <!-- Score and Timer -->
+                <div class="quiz-header">
+                    <div class="score-display">
+                        <i class="fas fa-star"></i>
+                        <span>Score: <strong id="current-score">0</strong></span>
+                    </div>
+                    <div class="timer-display" id="timer-display">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">30</span>s
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="question-card">
+                    <div class="question-category" id="question-category">
+                        Category
+                    </div>
+                    <h2 class="question-text" id="question-text">
+                        Question will appear here
+                    </h2>
+                </div>
+
+                <!-- Answer Options -->
+                <div class="answers-container" id="answers-container">
+                    <!-- Answers will be populated by JavaScript -->
+                </div>
+
+                <!-- Navigation -->
+                <div class="quiz-navigation">
+                    <button class="btn btn-secondary" id="hint-btn">
+                        <i class="fas fa-lightbulb"></i>
+                        Hint
+                    </button>
+                    <button class="btn btn-primary" id="next-question-btn" style="display: none;">
+                        Next Question
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="screen" id="results-screen">
+            <div class="results-container">
+                <div class="results-header">
+                    <div class="results-icon" id="results-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h1 id="results-title">Quiz Complete!</h1>
+                    <p class="results-subtitle" id="results-subtitle">Great job!</p>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value" id="correct-answers">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-value" id="incorrect-answers">0</div>
+                        <div class="stat-label">Incorrect</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-value" id="final-score">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-value" id="percentage">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary btn-large" id="play-again-btn">
+                        <i class="fas fa-redo"></i>
+                        Play Again
+                    </button>
+                    <button class="btn btn-secondary btn-large" id="change-category-btn">
+                        <i class="fas fa-list"></i>
+                        Change Category
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hint Modal -->
+        <div class="modal" id="hint-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Hint</h3>
+                    <button class="modal-close" id="close-hint-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p id="hint-text">Hint will appear here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
